@@ -8,45 +8,28 @@
 
 ## 当前状态 (最后更新: 2026-08-03 · by AI)
 
-- **阶段**:`初始化 — 已填好 00/01/PROGRESS,待用户确认后进入第①步`
-- **上一步完成**:完成项目上下文(00)、需求文档(01)、进度初始化(PROGRESS)的填写。
-- **下一步 (TODO 第一条)**:用户确认需求文档后,进入六步流程第①步:建仓 + 项目骨架搭建。
-- **阻塞项**:等待用户审阅并确认 `00-project-context.md` 与 `01-requirements.md`。
+- **阶段**:`第③步完成 — 7 个模块全部开发完毕,进入第④步本地 CI 自检`
+- **上一步完成**:模块 A~G 全部实现(数据加载/模型训练/预测推理/Streamlit 入口/分析页面/预测页面/Dockerfile)。
+- **下一步 (TODO 第一条)**:执行第④步本地 CI 自检(ruff format + ruff check + pytest --cov)。
+- **阻塞项**:无。
 
 ---
 
 ## 待办清单 (TODO,按优先级)
 
-### 阶段 0: 需求确认(当前)
-- [ ] 用户审阅 `standards/00-project-context.md`(项目上下文)
-- [ ] 用户审阅 `standards/01-requirements.md`(需求与验收标准)
-- [ ] 用户确认后,进入六步交付流程
+### ✅ 阶段 0-3: 已完成
+- [x] 用户审阅并确认需求文档
+- [x] 第①步:建仓 + 项目骨架 — GitHub: `Mercuryo10/bank-marketing-prediction`
+- [x] 第②步:开 feature 分支 `feature/1-project-init`
+- [x] 模块 A — 数据加载与预处理 (27 tests)
+- [x] 模块 B — 模型训练 (17 tests, AUC 0.78)
+- [x] 模块 C — 预测推理 (14 tests)
+- [x] 模块 D — Streamlit 入口与导航 (8 tests)
+- [x] 模块 E — 数据分析页面 (5 tabs, plots)
+- [x] 模块 F — 在线预测页面 (training + single + batch)
+- [x] 模块 G — Dockerfile + README + pyproject.toml
 
-### 第①步:建仓 + 项目骨架
-- [ ] 用 `gh` 创建 GitHub 仓库 `bank-marketing-prediction`
-- [ ] 撰写 `.gitignore`(排除 `__pycache__/`、`.pkl`、`.joblib`、`models/*` 除 `.gitkeep`)
-- [ ] 创建最小项目骨架目录(`app/`、`tests/`、`models/`)
-- [ ] 编写 `requirements.txt`(streamlit, pandas, numpy, scikit-learn, plotly, joblib)
-- [ ] 编写 `requirements-dev.txt`(pytest, pytest-cov, ruff)
-- [ ] 编写 `Dockerfile`(Python 3.11-slim, 安装依赖, EXPOSE 8501, CMD streamlit run)
-- [ ] 编写 `.github/workflows/ci.yml`(ruff format/check + pytest --cov + docker build)
-- [ ] ✋ 确认门 1:报仓库地址,提示配置 Secrets(如需要)
-
-### 第②步:开 feature 分支
-- [ ] 从 `main` 切出 `feature/1-project-init` 分支
-- [ ] ✋ 确认门 2:报分支名
-
-### 第③步:逐模块开发 + 进度汇报
-- [ ] **模块 A — 数据加载与预处理** (`app/utils/data_loader.py` + tests)
-- [ ] **模块 B — 模型训练** (`app/models/train.py` + tests)
-- [ ] **模块 C — 预测推理** (`app/models/predict.py` + tests)
-- [ ] **模块 D — Streamlit 入口与导航** (`app/main.py`)
-- [ ] **模块 E — 数据分析页面** (`app/pages/analysis.py` + tests)
-- [ ] **模块 F — 在线预测页面** (`app/pages/prediction.py` + tests)
-- [ ] **模块 G — Dockerfile 验证与 README**
-- [ ] ✋ 确认门 3(每个模块):汇报进度 → 更新本文件
-
-### 第④步:本地 CI 自检
+### 第④步:本地 CI 自检 (当前)
 - [ ] `ruff format --check .` 通过
 - [ ] `ruff check .` 通过
 - [ ] `pytest --cov=app --cov-fail-under=70` 通过
@@ -89,4 +72,4 @@ _暂无(项目尚未开工)_
 
 ## 里程碑 (DONE)
 
-_暂无_
+- [x] 第①步:建仓 — GitHub 仓库 `Mercuryo10/bank-marketing-prediction` 已创建,项目骨架已推送 main

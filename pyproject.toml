@@ -1,0 +1,32 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+per-file-ignores = { "tests/**" = ["N802", "N806"] }
+
+[tool.ruff.lint.pep8-naming]
+# ML convention: X, y, X_train, X_test, y_train, y_test etc.
+ignore-names = ["X*"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=app --cov-report=term-missing --cov-fail-under=70"
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "app/pages/*",
+    "app/main.py",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "if __name__ == .__main__.:",
+]
+fail_under = 70
