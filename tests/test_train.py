@@ -1,8 +1,6 @@
 """Tests for app/models/train.py."""
 
-import joblib
 import pytest
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 
 from app.models.train import (
@@ -95,6 +93,7 @@ class TestSaveAndLoadModel:
 
     def test_metrics_file_exists(self, saved):
         import app.models.train as t
+
         assert (t.MODELS_DIR / "metrics.pkl").exists()
 
     def test_load_returns_three_items(self, saved):
@@ -105,7 +104,7 @@ class TestSaveAndLoadModel:
 
     def test_loaded_model_can_predict(self, saved):
         model, preps, _ = load_model()
-        from app.utils.data_loader import preprocess_for_prediction, load_train_data
+        from app.utils.data_loader import load_train_data, preprocess_for_prediction
 
         df = load_train_data()
         sample = df.drop(columns=["subscribe"]).head(5)

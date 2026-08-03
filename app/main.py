@@ -31,7 +31,7 @@ st.sidebar.markdown(
 
 st.sidebar.markdown("---")
 st.sidebar.caption("技术栈: Python 3.11 · Streamlit · scikit-learn")
-st.sidebar.caption(f"端口: 8004")
+st.sidebar.caption("端口: 8004")
 
 # ── Main content ───────────────────────────────────────────────────────────────
 

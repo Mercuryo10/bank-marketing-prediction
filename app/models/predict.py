@@ -90,9 +90,7 @@ def predict_batch(df: pd.DataFrame) -> pd.DataFrame:
     result_df["subscribe_pred"] = model.predict(X)
     result_df["subscribe_pred"] = result_df["subscribe_pred"].map({1: "yes", 0: "no"})
     result_df["probability"] = model.predict_proba(X)[:, 1].round(4)
-    result_df["probability_pct"] = (
-        (result_df["probability"] * 100).round(1).astype(str) + "%"
-    )
+    result_df["probability_pct"] = (result_df["probability"] * 100).round(1).astype(str) + "%"
 
     return result_df
 

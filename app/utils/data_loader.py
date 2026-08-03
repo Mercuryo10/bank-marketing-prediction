@@ -142,9 +142,7 @@ def preprocess_for_training(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, 
     return df, y, preprocessors
 
 
-def preprocess_for_prediction(
-    df: pd.DataFrame, preprocessors: dict
-) -> pd.DataFrame:
+def preprocess_for_prediction(df: pd.DataFrame, preprocessors: dict) -> pd.DataFrame:
     """Apply the same preprocessing (from training) to new data for prediction.
 
     Args:
@@ -171,8 +169,8 @@ def preprocess_for_prediction(
         if col in df.columns:
             # Handle unseen categories by mapping to -1
             known = set(le.classes_)
-            df[col] = df[col].astype(str).apply(
-                lambda x: le.transform([x])[0] if x in known else -1
+            df[col] = (
+                df[col].astype(str).apply(lambda x: le.transform([x])[0] if x in known else -1)
             )
 
     # Apply scaler

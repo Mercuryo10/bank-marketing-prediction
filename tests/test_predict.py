@@ -4,14 +4,12 @@ import pytest
 from sklearn.ensemble import RandomForestClassifier
 
 from app.models.predict import (
-    FEATURE_COLS,
     get_model_info,
     predict_batch,
     predict_single,
 )
 from app.models.train import save_model, train_model
-from app.utils.data_loader import load_test_data, load_train_data
-
+from app.utils.data_loader import load_test_data
 
 # ── Fixtures ───────────────────────────────────────────────────────────────────
 

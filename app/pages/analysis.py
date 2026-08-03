@@ -1,16 +1,14 @@
 """Page 1: Interactive Data Analysis — explore bank marketing data."""
 
-import streamlit as st
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
+import streamlit as st
 
 from app.utils.data_loader import (
     CATEGORICAL_COLS,
     NUMERICAL_COLS,
     TARGET_COL,
     get_column_info,
-    get_numerical_stats,
     load_train_data,
 )
 
@@ -179,9 +177,7 @@ with tab3:
         .unstack(fill_value=0)
     )
     if "yes" in rate_df.columns:
-        rate_df["认购率"] = (
-            rate_df["yes"] / (rate_df["yes"] + rate_df["no"]) * 100
-        )
+        rate_df["认购率"] = rate_df["yes"] / (rate_df["yes"] + rate_df["no"]) * 100
     else:
         rate_df["认购率"] = 0
     rate_df = rate_df.reset_index().sort_values("认购率", ascending=False)
@@ -296,9 +292,7 @@ with tab5:
                 )
 
     if pairs:
-        pairs_df = pd.DataFrame(pairs).sort_values(
-            "相关系数", key=abs, ascending=False
-        )
+        pairs_df = pd.DataFrame(pairs).sort_values("相关系数", key=abs, ascending=False)
         st.dataframe(pairs_df, use_container_width=True, hide_index=True)
     else:
         st.info("未发现 |r| > 0.3 的强相关对。")

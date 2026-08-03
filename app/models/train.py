@@ -1,11 +1,8 @@
 """Model training and evaluation for bank marketing subscription prediction."""
 
 import joblib
-from pathlib import Path
-
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     f1_score,
@@ -15,7 +12,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import cross_val_score, train_test_split
 
-from app.utils.data_loader import load_train_data, MODELS_DIR, preprocess_for_training
+from app.utils.data_loader import MODELS_DIR, load_train_data, preprocess_for_training
 
 # ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -122,9 +119,7 @@ def save_model(model, preprocessors: dict, metrics: dict) -> None:
 def load_model():
     """Load the persisted model and preprocessors. Returns (model, preps, metrics)."""
     if not MODEL_PATH.exists():
-        raise FileNotFoundError(
-            f"Model not found at {MODEL_PATH}. Please train the model first."
-        )
+        raise FileNotFoundError(f"Model not found at {MODEL_PATH}. Please train the model first.")
     model = joblib.load(MODEL_PATH)
     preps = joblib.load(PREPROCESSORS_PATH)
     metrics_path = MODELS_DIR / "metrics.pkl"
@@ -141,7 +136,7 @@ def main():
     result = train_model()
 
     metrics = result["metrics"]
-    print(f"\nMetrics:")
+    print("\nMetrics:")
     print(f"  AUC:       {metrics['auc']:.4f}")
     print(f"  Accuracy:  {metrics['accuracy']:.4f}")
     print(f"  F1:        {metrics['f1']:.4f}")
