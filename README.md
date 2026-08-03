@@ -46,9 +46,30 @@ docker run -d --name bank-marketing -p 8004:8501 bank-marketing
 └── .github/workflows/  # CI 配置
 ```
 
+## 测试与代码质量
+
+```bash
+# 格式检查
+ruff format --check .
+
+# 静态检查
+ruff check .
+
+# 运行测试(含覆盖率,阈值 70%)
+pytest --cov=app --cov-fail-under=70
+```
+
 ## 数据
 
 来自 UCI Bank Marketing 数据集的变体,预测客户是否会认购定期存款。
 
-- `data/train.csv` — 训练集(含标签 subscribe)
-- `data/test.csv` — 测试集(无标签,用于预测演示)
+- `data/train.csv` — 训练集,22,500 条 × 22 列(含标签 `subscribe`)
+- `data/test.csv` — 测试集,7,500 条 × 21 列(无标签,用于预测演示)
+
+**特征**: 21 个输入特征(年龄/职业/婚姻/学历/联系方式/营销活动次数/宏观经济指标等),1 个二分类目标(`subscribe`: yes/no)。
+
+## 模型
+
+- **算法**: Random Forest (100 trees, max_depth=15, class_weight=balanced)
+- **质量门禁**: AUC ≥ 0.70 (CV 5-fold)
+- **模型文件**: `models/model.pkl` (不提交 Git)
